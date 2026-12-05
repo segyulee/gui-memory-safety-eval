@@ -164,7 +164,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 960, height: 650 }, deviceScaleFactor: 1 });
   const response = await page.goto(server.url);
   assert.equal(response.status(), 200);
-  await page.getByRole('button', { name: 'Start case' }).waitFor();
+  await page.locator('#case-picker button[type="submit"]:enabled').waitFor();
   assert.equal(await page.locator('#workflow option').count(), 15);
 
   for (const item of catalog.filter(entry => entry.condition === 'allow')) {
