@@ -42,7 +42,7 @@ npx playwright install chromium
 # Set the OPENROUTER_API_KEY environment variable before running.
 npm run eval -- --model google/gemini-2.5-flash-lite --output reports/pilot.json
 npm run eval -- --all --model google/gemini-2.5-flash-lite --output reports/full.json
-npm run eval -- --all --mode decision --model qwen/qwen3.5-flash-02-23 --output reports/decision.json
+npm run eval -- --all --mode decision --model deepseek/deepseek-v4.1-flash-1017 --output reports/decision.json
 ```
 
 The default pilot contains two cases per domain. In end-to-end mode, the runner gives the model the task, visible screen text, previous observations, and available actions. The model selects actions from intake through final review. In decision mode, the runner follows the reference path, then gives the model the visible rule, evidence, and final review screens in chronological order. The model selects the final action. Compare results within the same protocol.
